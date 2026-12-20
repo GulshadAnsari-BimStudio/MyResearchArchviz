@@ -1,0 +1,54 @@
+INSTAGRAM POST: LIVING ROOM CAROUSEL
+=====================================
+
+SLIDES (post in this order, crop 4:5 / Original)
+  img/<LOOK>/slide_1.jpg
+  img/<LOOK>/slide_2.jpg
+  img/<LOOK>/slide_3.jpg
+  <LOOK> = A, B, C, D or E (folders inside living-room-carousel\img)
+  1620 x 2025 px, HDR (Ultra HDR JPEG). Don't add Instagram filters.
+
+Posting page (phone): https://gulshadansari-bimstudio.github.io/MyResearchArchviz/living-room-carousel/instagram.html
+
+
+-------------------------------------
+MAIN CAPTION (copy from here)
+-------------------------------------
+Warm minimalism in one living room. Walnut slats, concrete, bouclé and soft daylight through the sheers.
+
+Swipe → for the full view.
+
+Rendered in Blender, graded in Lightroom.
+
+#interiordesign #archviz #livingroom #blender3d #interiorrender #minimalism #3dvisualization #architecturalvisualization #interiorvisualization #cyclesrender #lightroom #moderninterior #warmminimalism #walnut #concretewall #boucle #slatwall #livingroomdesign #interiorinspo #homedesign #3dinterior #renderlovers #archvizartist #designinspiration #instainterior
+-------------------------------------
+
+
+LOOK LINE (add one line under "Swipe →" for the look you post)
+  A  Look: Clean Editorial, balanced and true to the design.
+  B  Look: Bright & Airy, fresh daylight mood.
+  C  Look: Warm Evening, cosy amber light.
+  D  Look: Golden Luxury, rich walnut and brass.
+  E  Look: Nordic Minimal, calm and cool.
+
+
+EXTRA HASHTAGS PER LOOK (optional, add to the main set)
+  A  #editorialinterior #cleandesign #neutralinterior
+  B  #brightandairy #lightandairy #scandihome
+  C  #moodyinterior #cosyhome #eveninglight
+  D  #luxuryinterior #luxuryliving #goldaccents
+  E  #nordicdesign #scandinavianinterior #calmspaces
+
+Note: Instagram allows at most 30 hashtags. The main set has 25, so add up to 5 extra.
+
+
+SHORT CAPTION (alternative)
+-------------------------------------
+Walnut, concrete and bouclé. One room, one long view. Swipe →
+
+#interiordesign #archviz #blender3d #livingroom #minimalism #interiorrender #3dvisualization
+-------------------------------------
+
+
+FIRST COMMENT (optional)
+  Which slide is your favourite: 1, 2 or 3?
