@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Post the carousel to Instagram</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .slides3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; border-radius: 10px; overflow: hidden; }
+  .slides3 img { width: 100%; display: block; aspect-ratio: 4 / 5; object-fit: cover; }
+  textarea { width: 100%; min-height: 150px; background: #111; color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 10px; font: inherit; font-size: 14px; }
+  ol { padding-left: 20px; color: var(--muted); } ol li { margin: 4px 0; } ol b { color: var(--text); }
+  .msg { color: var(--accent); font-size: 13px; min-height: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Post to Instagram</h1>
+      <p>Pick the look, then share the 3 HDR slides straight to Instagram from your phone, or download them for the laptop.</p>
+    </div>
+    <a class="btn" href="./">← Client review page</a>
+  </header>
+
+  <nav class="chips" id="chips" aria-label="Looks"></nav>
+
+  <section class="card">
+    <h2 id="title"></h2>
+    <p class="sub">3 slides, 1620 × 2025 (4:5), HDR gain-map JPEG. Instagram shows HDR on phones that support it; other screens get the normal version.</p>
+    <div class="slides3" id="slides"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn primary" id="shareBtn">📱 Share to Instagram</button>
+      <button class="btn" id="dlBtn">⬇ Download 3 slides</button>
+      <a class="btn" href="https://www.instagram.com/" target="_blank" rel="noopener">Open Instagram</a>
+    </div>
+    <div class="msg" id="msg"></div>
+  </section>
+
+  <section class="card">
+    <h2>Caption</h2>
+    <p class="sub">Edit it here, then copy. Paste it into Instagram after choosing the slides.</p>
+    <textarea id="cap"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn" id="copyBtn">Copy caption</button></div>
+  </section>
+
+  <section class="card">
+    <h2>How to post</h2>
+    <ol>
+      <li><b>On your phone:</b> open this page, pick the look, tap <b>Share to Instagram</b> and choose <b>Instagram → Feed</b>. The 3 slides go in as one carousel, in order. Paste the caption and post.</li>
+      <li><b>On the laptop:</b> tap <b>Download 3 slides</b>, open instagram.com, click <b>Create → Post</b>, select <b>slide_1, slide_2, slide_3</b> together, keep them in that order, choose crop <b>4:5</b> (Original), paste the caption and share.</li>
+      <li>Don't add filters in Instagram. The grade is already done in Lightroom.</li>
+    </ol>
+  </section>
+</div>
+
+<script src="looks.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+let cur = new URLSearchParams(location.search).get('look') || 'A';
+const look = () => LOOKS.find(l => l.id === cur) || LOOKS[0];
+const files = () => [1, 2, 3].map(i => imgPath(cur, 'slide_' + i + '.jpg'));
+const defaultCap = l => `Warm minimalism in one living room. Walnut slats, concrete, bouclé and soft daylight through the sheers.\n\nSwipe → for the full view.\n\nLook: ${l.name}\nRendered in Blender, graded in Lightroom.\n\n#interiordesign #archviz #livingroom #blender3d #interiorrender #minimalism #3dvisualization`;
+
+$('chips').innerHTML = LOOKS.map(l => `<button class="chip" data-id="${l.id}"><b>${l.id}</b>${l.name}</button>`).join('');
+$('chips').onclick = e => { const b = e.target.closest('.chip'); if (b) set(b.dataset.id); };
+function set(id) {
+  cur = id; const l = look();
+  document.querySelectorAll('.chip').forEach(b => b.classList.toggle('on', b.dataset.id === id));
+  $('title').textContent = `Look ${l.id}: ${l.name}`;
+  $('slides').innerHTML = files().map((f, i) => `<img src="${f}" alt="Slide ${i + 1}">`).join('');
+  $('cap').value = defaultCap(l);
+  history.replaceState(null, '', '?look=' + id); $('msg').textContent = '';
+}
+async function blobs() {
+  return Promise.all(files().map(async (f, i) => new File([await (await fetch(f)).blob()], `living_room_${cur}_slide_${i + 1}.jpg`, { type: 'image/jpeg' })));
+}
+$('shareBtn').onclick = async () => {
+  try {
+    $('msg').textContent = 'Preparing slides…';
+    const fs = await blobs();
+    if (navigator.canShare && navigator.canShare({ files: fs })) {
+      try { await navigator.clipboard.writeText($('cap').value); } catch {}
+      await navigator.share({ files: fs });
+      $('msg').textContent = 'Shared. The caption was copied: paste it in Instagram.';
+    } else {
+      $('msg').textContent = 'This browser cannot share files (laptops usually can\'t). Use Download 3 slides, then post on instagram.com.';
+    }
+  } catch (e) { $('msg').textContent = e.name === 'AbortError' ? 'Share cancelled.' : 'Could not share: ' + e.message; }
+};
+$('dlBtn').onclick = async () => {
+  const fs = await blobs();
+  for (const f of fs) { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); await new Promise(r => setTimeout(r, 400)); }
+  $('msg').textContent = 'Downloaded 3 slides. If the browser asks, allow multiple downloads.';
+};
+$('copyBtn').onclick = async () => { await navigator.clipboard.writeText($('cap').value); $('msg').textContent = 'Caption copied.'; };
+set(cur);
+</script>
+</body>
+</html>
