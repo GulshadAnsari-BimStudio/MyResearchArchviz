@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Living Room Walkthrough | Gulshad Ansari BIM Studio</title>
+<meta name="description" content="Walk through the living room, switch the lights and open the curtains.">
+<meta name="theme-color" content="#1d1916">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231d1916'/><path d='M8 25V7h16v18M16 7v18' stroke='%23d2a869' stroke-width='2.4' fill='none'/></svg>">
+<link rel="stylesheet" href="style.css?v=1797702392">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="3D view of the living room. Drag to look, use the arrow keys to walk."></canvas>
+
+<header><h1>Living Room</h1><p>Gulshad Ansari BIM Studio</p></header>
+
+<nav id="views" aria-label="Places to stand">
+  <button data-view="entrance">Entrance</button><button data-view="sofa">Sofa</button>
+  <button data-view="window">Window</button><button data-view="art">Wall art</button>
+</nav>
+
+<button id="menu" aria-expanded="true" aria-controls="panel">Controls</button>
+<section id="panel" aria-label="Room controls">
+  <div class="row head"><h2>Lights</h2><button id="all" class="link">All off</button></div>
+  <label class="sw"><span>Ceiling cove</span><input type="checkbox" role="switch" data-light="ceiling" checked></label>
+  <label class="sw"><span>Curtain &amp; shelf LED</span><input type="checkbox" role="switch" data-light="led" checked></label>
+  <label class="sw"><span>Downlights</span><input type="checkbox" role="switch" data-light="down" checked></label>
+  <label class="sw"><span>Floor lamp</span><input type="checkbox" role="switch" data-light="lamp" checked></label>
+  <h2>Curtains</h2>
+  <div class="cur"><label for="drapes">Drapes</label><button class="link" data-toggle="drapes">Open</button>
+    <input id="drapes" type="range" min="0" max="100" value="0" aria-label="Drapes, 0 closed to 100 open"></div>
+  <div class="cur"><label for="sheers">Sheers</label><button class="link" data-toggle="sheers">Open</button>
+    <input id="sheers" type="range" min="0" max="100" value="0" aria-label="Sheers, 0 closed to 100 open"></div>
+  <h2>Sofa colour</h2>
+  <div class="swatches" data-swatches></div>
+  <h2>Outside</h2>
+  <div class="seg" role="group" aria-label="Time of day"><button data-time="1" aria-pressed="true">Day</button><button data-time="0" aria-pressed="false">Night</button></div>
+</section>
+
+<div id="pop" role="dialog" aria-label="Sofa colour" hidden><div class="row head"><h2>Sofa colour</h2><button id="popx" class="link">Done</button></div><div class="swatches" data-swatches></div><p data-name></p></div>
+
+<p id="hint"></p>
+<div id="load" role="status"><div><strong>Living Room</strong><span id="msg">Preparing the room</span><i><b id="bar"></b></i></div></div>
+<script type="module" src="app.js?v=1797702392"></script>
+</body>
+</html>
